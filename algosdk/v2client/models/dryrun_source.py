@@ -79,8 +79,8 @@ class DryrunSource(object):
         :param source: The source of this DryrunSource.  # noqa: E501
         :type source: str
         """
-
-        self._source = source
+        """TODO: Implement this function"""
+        pass
 
     @property
     def txn_index(self):

@@ -214,7 +214,8 @@ class ApplicationParams(object):
 
     def __repr__(self):
         """For `print` and `pprint`"""
-        return self.to_str()
+        """TODO: Implement this function"""
+        pass
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""

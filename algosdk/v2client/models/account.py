@@ -364,8 +364,8 @@ class Account(object):
         :param rewards: The rewards of this Account.  # noqa: E501
         :type rewards: int
         """
-
-        self._rewards = rewards
+        """TODO: Implement this function"""
+        pass
 
     @property
     def round(self):

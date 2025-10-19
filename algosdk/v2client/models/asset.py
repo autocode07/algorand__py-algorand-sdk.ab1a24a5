@@ -71,8 +71,8 @@ class Asset(object):
         :param params: The params of this Asset.  # noqa: E501
         :type params: AssetParams
         """
-
-        self._params = params
+        """TODO: Implement this function"""
+        pass
 
     def dictify(self):
         """Returns the model properties as a dict"""

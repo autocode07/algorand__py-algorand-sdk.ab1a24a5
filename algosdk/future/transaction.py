@@ -1829,12 +1829,8 @@ class LogicSig:
 
     @staticmethod
     def undictify(d):
-        lsig = LogicSig(d["l"], d.get("arg", None))
-        if "sig" in d:
-            lsig.sig = base64.b64encode(d["sig"]).decode()
-        elif "msig" in d:
-            lsig.msig = Multisig.undictify(d['msig'])
-        return lsig
+        """TODO: Implement this function"""
+        pass
 
     def verify(self, public_key):
         """
@@ -1915,17 +1911,17 @@ class LogicSig:
                 to sign with
 
         Raises:
-            InvalidSecretKeyError: if no matching private key in multisig\
-                object
+            InvalidSecretKeyError: if no matching private key in multisig            object
         """
-
-        if not multisig:
+        if multisig is None:
+            # Create single signature
             self.sig = LogicSig.sign_program(self.logic, private_key)
         else:
-            sig, index = LogicSig.single_sig_multisig(self.logic, private_key,
-                                                      multisig)
-            multisig.subsigs[index].signature = base64.b64decode(sig)
-            self.msig = multisig
+            # Create multisig signature
+            multisig.validate()
+            sig, index = LogicSig.single_sig_multisig(self.logic, private_key, multisig)
+            self.msig = multisig.get_multisig_account()
+            self.msig.subsigs[index].signature = base64.b64decode(sig)
 
     def append_to_multisig(self, private_key):
         """
