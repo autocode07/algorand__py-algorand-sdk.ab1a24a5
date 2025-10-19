@@ -1817,14 +1817,15 @@ class LogicSig:
         self.msig = None
 
     def dictify(self):
-        od = OrderedDict()
+        d = dict()
+        d["l"] = self.logic
         if self.args:
-            od["arg"] = self.args
-        od["l"] = self.logic
+            d["arg"] = self.args
         if self.sig:
-            od["sig"] = base64.b64decode(self.sig)
-        elif self.msig:
-            od["msig"] = self.msig.dictify()
+            d["sig"] = base64.b64decode(self.sig)
+        if self.msig:
+            d["msig"] = self.msig.dictify()
+        od = OrderedDict(sorted(d.items()))
         return od
 
     @staticmethod
